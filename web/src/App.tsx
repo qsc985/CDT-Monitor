@@ -32,7 +32,7 @@ const regions: SelectOption[] = [
   ['cn-qingdao', '华北 1（青岛）'], ['cn-beijing', '华北 2（北京）'], ['cn-zhangjiakou', '华北 3（张家口）'],
   ['cn-huhehaote', '华北 5（呼和浩特）'], ['cn-wulanchabu', '华北 6（乌兰察布）'], ['cn-shenzhen', '华南 1（深圳）'],
   ['cn-heyuan', '华南 2（河源）'], ['cn-guangzhou', '华南 3（广州）'], ['cn-chengdu', '西南 1（成都）'],
-  ['ap-southeast-1', '新加坡'], ['ap-northeast-1', '日本（东京）'], ['ap-northeast-2', '韩国（首尔）'], ['us-west-1', '美国（硅谷）'], ['us-east-1', '美国（弗吉尼亚）'], ['eu-west-1', '英国（伦敦）'],
+  ['ap-southeast-1', '新加坡'], ['ap-northeast-1', '日本（东京）'], ['ap-northeast-2', '韩国（首尔）'], ['us-west-1', '美国（硅谷）'], ['us-east-1', '美国（弗吉尼亚）'], ['eu-west-1', '英国（伦敦）'], ['ap-southeast-3', '马来西亚（吉隆坡）'], ['ap-southeast-6', '菲律宾（马尼拉）'], ['ap-southeast-5', '印度尼西亚（雅加达）'], ['me-east-1', '阿联酋（迪拜）'], ['eu-central-1', '德国（法兰克福）'], ['ap-southeast-7', '泰国（曼谷）'], ['me-central-1', '沙特（利雅得）'], ['cn-wuhan-lr', '华中1（武汉-本地地域）'], ['na-south-1', '墨西哥'], ['ap-southeast-2', '马来西亚（柔佛州）'], ['cn-zhongwei', '西北2（中卫）'], ['eu-west-3', '法国（巴黎）'], ['sa-east-1', '巴西（圣保罗）'], ['eu-west-2', '荷兰（阿姆斯特丹）'],
 ].map(([value, label]) => ({ value, label, meta: value }))
 
 const refreshIntervals: SelectOption[] = [
