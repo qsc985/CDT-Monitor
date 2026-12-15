@@ -311,30 +311,22 @@ func (c *Client) GetInstanceBill(ctx context.Context, account domain.Account, se
 	bss := bssEndpoint(account.SiteType)
 	params := map[string]string{
 		"BillingCycle": cycle,
-		"Granularity":  "MONTHLY",
-		"MaxResults":   "300",
+	}
+	result, err := c.call(ctx, account.AccessKeyID, secret, bss.region, bss.host, "2017-12-14", "QueryBillOverview", params)
+	if err != nil {
+		return BillingBill{}, err
+	}
+	data, _ := result["Data"].(map[string]any)
+	items := nestedSlice(data, "Items", "Item")
+	if len(items) == 0 {
+		items = asSlice(data["Items"])
 	}
 	var total float64
-	for {
-		result, err := c.call(ctx, account.AccessKeyID, secret, bss.region, bss.host, "2017-12-14", "DescribeInstanceBill", params)
-		if err != nil {
-			return BillingBill{}, err
+	for _, item := range items {
+		if obj, ok := item.(map[string]any); ok {
+			// 对应控制台「账单概览 -> 应付金额(支付币种)」，已包含抢占式折扣
+			total += number(obj["PretaxAmount"])
 		}
-		data, _ := result["Data"].(map[string]any)
-		items := asSlice(data["Items"])
-		if nested := nestedSlice(data, "Items", "Item"); len(nested) > 0 {
-			items = nested
-		}
-		for _, item := range items {
-			if obj, ok := item.(map[string]any); ok {
-				total += number(obj["PretaxAmount"])
-			}
-		}
-		nextToken := stringValue(data["NextToken"])
-		if nextToken == "" {
-			break
-		}
-		params["NextToken"] = nextToken
 	}
 	return BillingBill{TotalCost: math.Round(total*100) / 100}, nil
 }
